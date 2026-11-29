@@ -15,7 +15,7 @@ Stack: Tauri 2 (Rust) · React 19 · TypeScript · Vite · Tailwind CSS v4 · Mo
 1. **Game isolation.** PoE 1 and PoE 2 never share market data, item definitions, currencies, settings, caches or history. Every game-scoped DB table has a `game` column with a CHECK constraint. `src/games/poe1` and `src/games/poe2` must not import each other; shared code goes in `src/shared` or `src/core`.
 2. **No fake data.** Never invent prices, listings, sellers, endpoints or market data. Prototype sample data must be visibly labelled "Sample data". When a source is unavailable, show an honest error/stale state.
 3. **No fake features.** Only show navigation/buttons that do something. No placeholders for unsupported games.
-4. **Game-safety.** No process-memory reading, DLL injection, game-file modification or anti-cheat bypass. No continuous clipboard monitoring. The clipboard is read only (a) right after the user's price-check hotkey, and (b) for Loot Journal, right after a clipboard-change notification that arrived while a Path of Exile 2 window is in the foreground (the OS listener is registered only then; non-item text is discarded immediately, never stored or logged). Vaalytics writes the clipboard only on an explicit user action (a "Copy" button, or restoring the previous text after the price-check hotkey).
+4. **Game-safety.** No process-memory reading, DLL injection, packet capture/manipulation, automated gameplay (no macros, bots, auto-clicking, multi-action input; the only synthetic input is the single Ctrl+C the price-check hotkey sends, `overlay/win.rs`), game-file modification or anti-cheat bypass. No continuous clipboard monitoring. The clipboard is read only (a) right after the user's price-check hotkey, and (b) for Loot Journal, right after a clipboard-change notification that arrived while a Path of Exile 2 window is in the foreground (the OS listener is registered only then; non-item text is discarded immediately, never stored or logged). Vaalytics writes the clipboard only on an explicit user action (a "Copy" button, or restoring the previous text after the price-check hotkey).
 5. **Respect external services.** Honour rate limits (`X-Rate-Limit-*` on pathofexile.com), cache headers and source update intervals. Identify with a proper User-Agent. Never bypass restrictions.
 6. **Security.** Remote/browser webviews never get IPC capabilities (`src-tauri/capabilities/main.json` is scoped to the `main` window only). Never store credentials in plaintext; never expose cookies/tokens to the React frontend; never ask for passwords.
 7. **External software** is never installed or launched without explicit user action.
@@ -85,3 +85,21 @@ See `docs/architecture/overview.md`. Key points:
 ## Workflow
 - After each milestone: `npm run check:all`, `cargo check`, update `docs/`, report what works / what remains / limitations.
 - Record significant technical decisions as ADRs in `docs/decisions/`.
+
+## Engineering discipline
+- **Audit before modifying.** Read the module's spec, `docs/architecture/*` and the full code path (view → hook → `commands.ts` → `commands.rs` → service → store) before changing architecture. Name the existing services you will reuse.
+- **Reuse, don't duplicate.** Extend the owning service (see "Reusable services" in `docs/architecture/modules.md`) instead of adding a parallel one. No second HTTP client, hotkey registration path, settings store or log reader.
+- **Client.txt has one pipeline.** Read it only via `session::reader` (+ `session::discover`, `session::log_format`). PoE 2 consumers hook into the Session Intelligence tracker (as `campaign::CampaignHook` does); PoE 1 uses the existing on-demand paths (`campaign/sync.rs`, Deck Intelligence's session-scoped thread). Never add another watcher, `notify` listener or polling loop on the log.
+- **Preserve Session Intelligence.** `src-tauri/src/session` (tracker, reader, store, export) is working, shipped behaviour — extend it, don't rewrite or replace it.
+- **Preserve working functionality.** Never silently remove a feature, command, setting, event or data path; if something must go, say so and why. Keep game-specific systems modular and PoE 1 / PoE 2 data and features separate.
+- **Ask first** before destructive operations (deleting data/files/branches, history rewrites, dropping tables) and before major architectural rewrites or replacing a service.
+- **Dependencies.** Don't add npm/cargo dependencies when the platform, std or existing code does the job; justify any addition in the commit message.
+- **Types and errors.** TypeScript stays `strict` (+ `noUncheckedIndexedAccess`) — no `any`, no `@ts-ignore`/non-null `!` to silence errors. Rust returns `AppResult`; no `unwrap()`/`expect()` on runtime data outside tests; never swallow errors.
+- **Tests.** Pure logic and parsing get `*.test.ts` / Rust unit tests; bug fixes get a regression test that failed before the fix. Run the relevant tests, and `npm run check:all` after meaningful changes; verify user-visible changes in the real app (`VAALYTICS_DATA_DIR` QA folder).
+- **Never fabricate results.** Report only commands you ran and output you saw; say plainly what was skipped, failed or couldn't be tested.
+- Library/framework docs (Tauri 2, React 19, Vite, Tailwind v4, rusqlite…): check current docs via Context7 instead of relying on memory.
+
+## Claude Code tooling
+- Project skills (`.claude/skills/`): `architecture-guardian`, `safe-refactoring`, `root-cause-debugging`, `performance-engineering`, `desktop-ui-quality`, `release-verification`, `poe-data-integrity`. Command: `/campaign-update`.
+- Project agents (`.claude/agents/`): `architecture-reviewer`, `debugger`, `ui-qa`, `performance-analyst`, `security-integrity-auditor`, `release-verifier`.
+- Vaalytics rules beat generic plugin advice: design-system skills (frontend-design, ui-ux-pro-max, web-design-guidelines) never override the Vaal / Obsidian design rules; React skills' Next.js/server guidance doesn't apply (client-only Vite + WebView2).
