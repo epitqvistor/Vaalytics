@@ -12,7 +12,7 @@ export const CAMPAIGN_0_5_5: CampaignDataset = {
   game: "poe2",
   patch: "0.5.5",
   name: "Path of Exile 2 — 0.5.5 campaign",
-  verifiedOn: "2026-11-17",
+  verifiedOn: "2026-12-08",
   sources: SOURCES_0_5_5,
   parts: PARTS,
   zones: ZONES,

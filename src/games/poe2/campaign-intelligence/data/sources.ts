@@ -1,6 +1,6 @@
 import type { CampaignSource, Provenance, SourceId } from "./types";
 
-/** Sources read for the 0.5.5 dataset (2026-11-17). */
+/** Sources read for the 0.5.5 dataset (2026-11-17; POE2WAY added 2026-12-08). */
 export const SOURCES_0_5_5: CampaignSource[] = [
   {
     id: "pathofexile-gg",
@@ -32,6 +32,14 @@ export const SOURCES_0_5_5: CampaignSource[] = [
     url: "https://metabot.gg/en/path-of-exile-2/permanent-bonuses",
     patch: "0.5.5f",
     checked: "2026-11-17",
+    kind: "community-guide",
+  },
+  {
+    id: "poe2way",
+    label: "POE2WAY — Act Guide, Acts 1–4 and the Mt Kriar Interlude (“based on the 0.5 league”)",
+    url: "https://www.poe2way.com/act-guide/en?act=1",
+    patch: "0.5",
+    checked: "2026-12-08",
     kind: "community-guide",
   },
   {

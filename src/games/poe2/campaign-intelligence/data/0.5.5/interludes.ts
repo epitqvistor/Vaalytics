@@ -141,7 +141,7 @@ export const INTERLUDE_OBJECTIVES: CampaignObjective[] = [
     why: "+40 Spirit — the largest Spirit reward of the campaign.",
     rewards: ["r.i3.lythara"],
     encounterSpeakers: ["Lythara, The Wayward Spear"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "i3.yeti",
@@ -172,7 +172,7 @@ export const INTERLUDE_OBJECTIVES: CampaignObjective[] = [
     categories: ["progression"],
     steps: ["Cross Kriar Village into the Glacial Tarn.", "Defeat Rakkar, the Frozen Talon to open the way up to Kriar Peaks."],
     why: "Opens Kriar Peaks.",
-    provenance: unverified("pathofexile-gg", "Zone of the fight is inferred from the Glacial Tarn → Kriar Peaks transition in the real log."),
+    provenance: confirmed(["pathofexile-gg", "poe2way"], "Both guides put Rakkar in the Glacial Tarn; the Glacial Tarn → Kriar Peaks transition is in the real log."),
   }),
   objective({
     id: "i3.elder",
@@ -186,7 +186,7 @@ export const INTERLUDE_OBJECTIVES: CampaignObjective[] = [
     why: "A free unique item of your choice (not a permanent bonus).",
     rewards: ["r.i3.elder"],
     encounterSpeakers: ["Elder Madox"],
-    provenance: confirmed(["pathofexile-gg", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "client-log", "poe2way"]),
   }),
   objective({
     id: "i3.zolin-zelina",
@@ -237,9 +237,9 @@ export const INTERLUDE_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "consume",
     claimCondition: "Defeat Lythara and use the reward she drops.",
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
-  passiveReward("r.i3.yeti", "i3.yeti", "npc", "Give the Yeti's Icy Tusks to Hilda in The Glade.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.i3.yeti", "i3.yeti", "npc", "Give the Yeti's Icy Tusks to Hilda in The Glade.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
   reward({
     id: "r.i3.elder",
     objective: "i3.elder",

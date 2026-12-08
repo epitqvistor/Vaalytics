@@ -75,7 +75,10 @@ export const ZONES: CampaignZone[] = sailed([
   z("a2.mourning", "act2", "Path of Mourning", ["G2_9_1"], [29], ["a2.spires"]),
   z("a2.spires", "act2", "The Spires of Deshar", ["G2_9_2"], [30], []),
   z("a2.dreadnought", "act2", "The Dreadnought", ["G2_12", "G2_12_1"], [31], ["a2.vanguard"], { hubTravel: true }),
-  z("a2.vanguard", "act2", "Dreadnought Vanguard", ["G2_12_2"], [32], []),
+  // Kept so older logs still match; POE2WAY (0.5 league) says the zone was removed. No objective uses it.
+  z("a2.vanguard", "act2", "Dreadnought Vanguard", ["G2_12_2"], [32], [], {
+    provenance: conflict(["client-log", "poe2way"], [{ source: "poe2way", says: "“Dreadnought Vanguard has been removed.”" }], "Seen in logs from earlier patches."),
+  }),
 
   // ── Act 3 ──────────────────────────────────────────────────────────────
   town("a3.town", "act3", "Ziggurat Encampment", "G3_town", 44, ["a3.jungle-ruins", "a3.drowned-city", "a3.kopec", "a3.utzaal"]),

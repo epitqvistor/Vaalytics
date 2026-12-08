@@ -15,6 +15,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.25.3",
+    date: "2026-12-08",
+    title: "Campaign Intelligence: campaign data cross-checked with POE2WAY",
+    changes: [
+      "PoE 2 campaign data checked against the POE2WAY Act Guide (0.5 league): every permanent reward it lists matches; The Rust King, Zalmarath, the Molten Vault and Rakkar are now confirmed by two sources.",
+      "New details: the full wording of Rakiata's Lesson on Whakapanu Island, the Reforging Bench from the Molten Vault, the Silver Coin to Navali for Yama's points, and Ignagduk's spear to Servi as a separate charm choice.",
+      "Where guides still disagree the entry stays marked as a conflict; Dreadnought Vanguard is marked as possibly removed.",
+    ],
+  },
+  {
     version: "0.25.0",
     date: "2026-11-26",
     title: "Mercenary Intelligence: value a Mercenary Warrant for sale",

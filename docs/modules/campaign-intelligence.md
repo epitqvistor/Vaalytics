@@ -57,21 +57,38 @@ NPC interactions, choices. These objectives need manual confirmation; the UI wil
   `conflict` (disagreement recorded, never shown as fact).
 
 Sources (read 2026-11-17): pathofexile.gg campaign walkthrough (0.5.5), WDGuide walkthrough (0.5.5 preview),
-Metabot campaign + permanent bonuses (verified 0.5.5f), and the real client log.
+Metabot campaign + permanent bonuses (verified 0.5.5f), and the real client log. Added 2026-12-08: POE2WAY Act Guide
+(poe2way.com/act-guide — Acts 1–4 and the Mt Kriar Interlude, "based on the 0.5 league"; its Vastiri and Ogham
+Interlude pages are empty). It names no newer patch, so the dataset stays 0.5.5; it was used to corroborate entries,
+not to add content.
+
+### POE2WAY cross-check (2026-12-08)
+
+- Agrees on every permanent reward it lists (amounts and zones): Beira, Crowbell, King in the Mists, Una's Lute,
+  Candlemass, Kabala, the charm slot, Shambrin, Garukhan, Silverfist, Servi's draught, Blackjaw, Ignagduk (+30),
+  Aggorat, Hinekora, the flask blessing, Lythara (+40), the Yeti/Hilda points, both Ascendancy trials.
+- Upgraded to `confirmed`: The Rust King (Runed Spikes), Zalmarath, the Molten Vault, Rakkar in the Glacial Tarn.
+- New detail: the Whakapanu lesson's second option worded in full (Rakiata's Lesson); the Molten Vault unlock is the
+  Reforging Bench (one source); Yama's points tied to the Silver Coin given to Navali; a Matiki rescue step in
+  Kingsmarch (one source, "may change each league"); Ignagduk's spear to Servi is a separate charm choice.
+- "Dreadnought Vanguard has been removed" — the zone stays in the dataset (older logs still name it, no objective
+  uses it) and is marked `conflict`.
+- League-only rewards (Exalted Orbs etc.) and gem/item drops are not permanent and were not added.
 
 ### Recorded conflicts
 
 | Entry | Disagreement |
 |---|---|
-| Ignagduk (+30 Spirit) | claim: boss kill vs consume vs spear to Servi |
-| Halls of the Dead tattoos | three attribute-or-resistance choices vs one all-res-or-all-attributes choice |
-| Great White One lesson | second option wording (Deflection/ES vs lesser Armour/Evasion/ES) |
-| Dark Mists (+2 points) | boss kill vs turn-in to Tujen — the log shows the grant in Kingsmarch |
+| Ignagduk (+30 Spirit) | claim: boss kill vs consume vs spear to Servi (POE2WAY: kill; the spear gives a separate charm choice) |
+| Halls of the Dead tattoos | three attribute-or-resistance choices vs one all-res-or-all-attributes choice (POE2WAY doesn't settle it) |
+| Great White One lesson | second option wording (Deflection/ES vs lesser Armour/Evasion/ES); full text now from POE2WAY |
+| Dark Mists (+2 points) | boss kill vs turn-in to Tujen — the log and POE2WAY show the grant in Kingsmarch |
 | Molten Shrine (5% Life) | Skullmaw Stairway vs The Khari Crossing |
-| Djinn Barya for the first trial | Balbala vs Deshar vultures |
-| Azarian | "The Heart of Keth" vs Buried Shrines (log) |
+| Djinn Barya for the first trial | Balbala vs Deshar vultures (POE2WAY: Balbala) |
+| Azarian | "The Heart of Keth" vs Buried Shrines (log, POE2WAY) |
 | Yeti / Rakkar | the brief credits Rakkar; guides and the log say the Yeti's Icy Tusks to Hilda |
 | Yama + Trial of the Ancestors | the brief lists two +2 rewards; sources and the log show one |
+| Dreadnought Vanguard | seen in older logs; POE2WAY says it was removed |
 
 ## Automatic tracking (stage 2)
 
