@@ -90,6 +90,21 @@ not to add content.
 | Yama + Trial of the Ancestors | the brief lists two +2 rewards; sources and the log show one |
 | Dreadnought Vanguard | seen in older logs; POE2WAY says it was removed |
 
+### Path of Exile 2 1.0 (patch notes 2026-12-08, release 2026-12-11)
+
+1.0 adds Acts 5 and 6 and removes the Interludes ("Their content has been moved elsewhere in the game" — the notes
+don't say where; the Seven Pillars boon from Qimah is removed from existing characters). No guide or log for the
+1.0 campaign exists yet, so there is **no 1.0 dataset**; the 0.5.5 data stays, labelled as 0.5.5.
+
+- `engine/version.ts` reads `1.x.y` client tags (`0.x` as before; the old `4.x` scheme stays "unknown").
+  `removedParts(compat)` = the three Interludes when the running client is ≥ 1.0.
+- `deriveProgress(…, { removedParts })`: removed parts never open and never attract a passive-point grant; their
+  objectives are `locked` (so never recommended or planned), objectives already done or marked stay as they were.
+  `a4.hooded-one` requires the Interludes and stays locked. Missed & recovery skips removed parts.
+- The page shows a banner on a 1.0 client (Interludes removed, rewards may have moved, Acts 5–6 not covered, Acts 1–4
+  may be outdated); Act 5–6 areas show up as unknown campaign areas. Main-quest counts leave the Interludes out.
+- Next: a real 1.0 dataset once guides and a real 1.0 Client.txt (area ids) exist.
+
 ## Automatic tracking (stage 2)
 
 > Since 2026-11-19 the same hook also stores **PoE 1** campaign events for the Location Atlas (driven by

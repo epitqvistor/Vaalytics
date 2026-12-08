@@ -51,6 +51,8 @@ export interface ObjectiveProgress {
 export interface CampaignProgress {
   objectives: Map<string, ObjectiveProgress>;
   partOpen: Record<PartId, boolean>;
+  /** Parts the running client no longer has (from `ProgressOptions`). */
+  removedParts: PartId[];
   /** Dataset zone ids entered at least once. */
   visited: Set<string>;
   currentZone: string | null;
@@ -75,7 +77,13 @@ interface Credit {
   at: number | null;
 }
 
-export function deriveProgress(g: CampaignGraph, events: readonly CampaignEvent[], marks: readonly ManualMark[] = []): CampaignProgress {
+export interface ProgressOptions {
+  /** Parts the running game client no longer has (1.0 removed the Interludes): never open, never credited by a grant. */
+  removedParts?: readonly PartId[];
+}
+
+export function deriveProgress(g: CampaignGraph, events: readonly CampaignEvent[], marks: readonly ManualMark[] = [], options: ProgressOptions = {}): CampaignProgress {
+  const removed = new Set(options.removedParts ?? []);
   const credits = new Map<string, Credit>();
   const visited = new Set<string>();
   const unknown = new Set<string>();
@@ -92,6 +100,7 @@ export function deriveProgress(g: CampaignGraph, events: readonly CampaignEvent[
   };
   const isDone = (id: string) => credits.has(id);
   const partOpenNow = (part: PartId) => {
+    if (removed.has(part)) return false;
     const p = g.part.get(part)!;
     return p.opensAfter.every(isDone) || g.dataset.zones.some((z) => z.part === part && visited.has(z.id));
   };
@@ -211,6 +220,7 @@ export function deriveProgress(g: CampaignGraph, events: readonly CampaignEvent[
   return {
     objectives,
     partOpen,
+    removedParts: [...removed],
     visited,
     currentZone: current,
     currentAreaLevel,

@@ -55,6 +55,7 @@ export function missedObjectives(g: CampaignGraph, progress: CampaignProgress): 
   for (const o of g.dataset.objectives) {
     const rewards = o.rewards.map((r) => g.reward.get(r)!).filter((r) => r.permanent);
     if (rewards.length === 0) continue;
+    if (progress.removedParts.includes(o.part)) continue; // no longer in the game: nothing to go back for
     const st = status(o.id);
     if (st === "done") continue;
     const zone = g.zone.get(o.zone)!;

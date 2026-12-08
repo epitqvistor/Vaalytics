@@ -13,6 +13,7 @@ import { Icon } from "@/shared/icons/Icon";
 import { CAMPAIGN_0_5_5 } from "./data/0.5.5";
 import { recommend, type CampaignMode, type Recommendation } from "./engine/recommend";
 import { missedObjectives } from "./engine/recovery";
+import { removedParts } from "./engine/version";
 import { heldItemWarnings, rewardStatuses } from "./engine/rewards";
 import { campaignGraph, revisionOf, useCampaignCharacters, useCampaignStatus, useCharacterProgress } from "./hooks";
 import { NextObjective } from "./NextObjective";
@@ -61,7 +62,8 @@ export default function CampaignIntelligence(_props: SectionProps) {
     visible[0]?.id ??
     null;
   const character = visible.find((c) => c.id === characterId) ?? null;
-  const cp = useCharacterProgress(GAME, characterId, revision);
+  const removed = removedParts(status.compatibility);
+  const cp = useCharacterProgress(GAME, characterId, revision, removed);
 
   // Linked PoB build → build-aware hints (planned build numbers, not live stats).
   const buildRel = characterId !== null ? ((config.builds ?? {})[String(characterId)] ?? null) : null;
@@ -149,7 +151,7 @@ export default function CampaignIntelligence(_props: SectionProps) {
   const header = (
     <PageHeader
       title="Campaign Intelligence"
-      description="Where to go next in the Path of Exile 2 campaign, what to do there and why — from your Client.txt (read-only) and verified 0.5.5 campaign data."
+      description={`Where to go next in the Path of Exile 2 campaign, what to do there and why — from your Client.txt (read-only) and verified ${CAMPAIGN_0_5_5.patch} campaign data (Acts 1–4 and the Interludes).`}
       actions={importButton}
     />
   );
@@ -190,8 +192,9 @@ export default function CampaignIntelligence(_props: SectionProps) {
   const p = cp.progress;
   const compat = status.compatibility;
   const zone = p?.currentZone ? g.zone.get(p.currentZone) : null;
-  const mainTotal = CAMPAIGN_0_5_5.objectives.filter((o) => o.kind === "main").length;
-  const mainDone = p ? CAMPAIGN_0_5_5.objectives.filter((o) => o.kind === "main" && p.objectives.get(o.id)?.status === "done").length : 0;
+  const mains = CAMPAIGN_0_5_5.objectives.filter((o) => o.kind === "main" && !removed.includes(o.part));
+  const mainTotal = mains.length;
+  const mainDone = p ? mains.filter((o) => p.objectives.get(o.id)?.status === "done").length : 0;
 
   return (
     <div className="mx-auto max-w-page">
@@ -215,7 +218,9 @@ export default function CampaignIntelligence(_props: SectionProps) {
       {compat && compat.kind !== "match" && (
         <p className="mb-4 flex items-start gap-2 rounded-md border border-warning/25 bg-warning-soft px-3 py-2 text-xs text-warning">
           <Icon name="warning" size={14} className="mt-px shrink-0" />
-          {compat.kind === "different"
+          {removed.length > 0
+            ? `Your game client is ${compat.kind === "different" ? compat.clientPatch : ""}; the campaign data was checked for ${CAMPAIGN_0_5_5.patch}. Path of Exile 2 1.0 removed the Interludes (the patch notes say their content moved elsewhere, not where), so they are no longer recommended and their rewards may now come from other places. Acts 5 and 6 are not covered yet. Acts 1–4 follow the ${CAMPAIGN_0_5_5.patch} data and may be outdated.`
+            : compat.kind === "different"
             ? `Your game client is ${compat.clientPatch}; the campaign data was checked for ${compat.datasetPatch}. Instructions may be outdated.`
             : `The game version couldn't be read from Client.txt${compat.tag ? ` (${compat.tag})` : ""}; the campaign data is for ${CAMPAIGN_0_5_5.patch}.`}
         </p>
