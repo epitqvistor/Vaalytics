@@ -26,6 +26,7 @@ import {
 } from "@/core/ipc/commands";
 import { useSessionUpdates } from "../session-intelligence/hooks";
 import { CAMPAIGN_0_5_5 } from "./data/0.5.5";
+import type { PartId } from "./data/types";
 import { toEngineEvents } from "./engine/events";
 import { buildGraph, type CampaignGraph } from "./engine/graph";
 import { deriveProgress, type CampaignEvent, type CampaignProgress, type ManualMark } from "./engine/progress";
@@ -95,7 +96,9 @@ export interface CharacterProgress {
   setRewardMark: (rewardId: string, stage: CampaignRewardStage | null, choice?: string | null) => Promise<void>;
 }
 
-export function useCharacterProgress(game: GameId, characterId: number | null, revision: string | null): CharacterProgress {
+const NO_PARTS: readonly PartId[] = [];
+
+export function useCharacterProgress(game: GameId, characterId: number | null, revision: string | null, removedParts: readonly PartId[] = NO_PARTS): CharacterProgress {
   const ev = useLoaded(game, () => (characterId === null ? Promise.resolve(null) : campaignEvents(game, characterId)), [game, characterId, revision]);
   const mk = useLoaded(game, () => (characterId === null ? Promise.resolve(null) : campaignMarks(game, characterId)), [game, characterId]);
   const rm = useLoaded(game, () => (characterId === null ? Promise.resolve(null) : campaignRewardMarks(game, characterId)), [game, characterId]);
@@ -103,8 +106,8 @@ export function useCharacterProgress(game: GameId, characterId: number | null, r
   const progress = useMemo(() => {
     if (!engineEvents || !mk.data) return null;
     const marks: ManualMark[] = mk.data.map((m) => ({ objective: m.objectiveId, mark: m.mark, at: m.at, choice: m.choice ?? undefined }));
-    return deriveProgress(campaignGraph(), engineEvents, marks);
-  }, [engineEvents, mk.data]);
+    return deriveProgress(campaignGraph(), engineEvents, marks, { removedParts });
+  }, [engineEvents, mk.data, removedParts]);
   const reloadMarks = mk.reload;
   const setMark = useCallback(
     async (objectiveId: string, mark: CampaignMark["mark"] | null, choice: string | null = null) => {

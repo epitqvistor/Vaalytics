@@ -4,7 +4,9 @@ import type { CampaignDataset } from "./data/types";
 import { validateDataset } from "./data/validate";
 import { buildGraph, zoneFor } from "./engine/graph";
 import { type CampaignEvent, deriveProgress } from "./engine/progress";
-import { compatibility, patchFromClientTag } from "./engine/version";
+import { compatibility, patchFromClientTag, removedParts } from "./engine/version";
+import { missedObjectives } from "./engine/recovery";
+import { recommend } from "./engine/recommend";
 
 const g = buildGraph(CAMPAIGN_0_5_5);
 let t = 0;
@@ -205,6 +207,31 @@ describe("dataset version", () => {
     expect(compatibility("0.5.5", "0.5.5g").kind).toBe("match");
     expect(compatibility("0.5.5", "0.6.0").kind).toBe("different");
     expect(compatibility("0.5.5", "4.5.4f").kind).toBe("unknown");
+    expect(patchFromClientTag("1.0.0")).toBe("1.0.0");
+    expect(patchFromClientTag("1.0.0b")).toBe("1.0.0");
+    expect(compatibility("0.5.5", "1.0.0c")).toEqual({ kind: "different", clientPatch: "1.0.0", datasetPatch: "0.5.5" });
+  });
+
+  it("a 1.0 client has no Interludes: they never open or get recommended, earlier progress is kept", () => {
+    expect(removedParts(compatibility("0.5.5", "0.5.5h"))).toEqual([]);
+    expect(removedParts(compatibility("0.5.5", "4.5.4f"))).toEqual([]);
+    const removed = removedParts(compatibility("0.5.5", "1.0.0"));
+    expect(removed).toEqual(["int1", "int2", "int3"]);
+
+    const finishedAct4 = [zone("G4_town"), zone("P3_Town")];
+    const p = deriveProgress(g, finishedAct4, [], { removedParts: removed });
+    expect(p.partOpen).toMatchObject({ int1: false, int2: false, int3: false, act4: true });
+    expect(status(p, "a4.tavakai").status).toBe("done");
+    expect(status(p, "i3.lythara").status).toBe("locked");
+    expect(status(p, "a4.hooded-one").status).toBe("locked");
+    const rec = recommend(g, p, { settings: { mode: "full", categories: [], pinned: [], levelGap: 3 }, previous: null });
+    for (const o of [rec.primary, ...rec.alsoHere, ...rec.secondary].filter(Boolean)) expect(o!.objective.part, o!.objective.id).not.toMatch(/^int/);
+
+    const skipped = deriveProgress(g, finishedAct4, [{ objective: "i3.lythara", mark: "skipped", at: 1 }], { removedParts: removed });
+    expect(missedObjectives(g, skipped).map((m) => m.objective.id)).not.toContain("i3.lythara");
+
+    const marked = deriveProgress(g, finishedAct4, [{ objective: "i3.lythara", mark: "done", at: 1 }], { removedParts: removed });
+    expect(status(marked, "i3.lythara").status).toBe("done");
   });
 });
 

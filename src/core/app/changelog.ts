@@ -15,6 +15,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.25.4",
+    date: "2026-12-08",
+    title: "Campaign Intelligence: ready for the Path of Exile 2 1.0 client",
+    changes: [
+      "Recognises the 1.0 game client. Path of Exile 2 1.0 removes the Interludes, so with a 1.0 client they are no longer recommended, planned or listed as missed; progress you already have is kept.",
+      "A banner explains what the 0.5.5 campaign data doesn't cover yet: Acts 5 and 6, and where the Interlude rewards moved. Full 1.0 campaign data follows once guides and real 1.0 logs exist.",
+    ],
+  },
+  {
     version: "0.25.3",
     date: "2026-12-08",
     title: "Campaign Intelligence: campaign data cross-checked with POE2WAY",
