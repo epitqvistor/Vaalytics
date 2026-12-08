@@ -52,8 +52,11 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     givesItems: ["i.djinn-barya"],
     encounterSpeakers: ["Balbala"],
     provenance: conflict(
-      ["pathofexile-gg", "client-log"],
-      [{ source: "pathofexile-gg", says: "Also says vultures in a Deshar side area drop the level 28 Djinn Barya used for the trial." }],
+      ["pathofexile-gg", "poe2way", "client-log"],
+      [
+        { source: "pathofexile-gg", says: "Also says vultures in a Deshar side area drop the level 28 Djinn Barya used for the trial." },
+        { source: "poe2way", says: "Balbala, the Traitor drops “Balbala's Barya (Ascendancy quest)”; no vultures mentioned." },
+      ],
       "Which Barya is required for the first trial is not settled across sources.",
     ),
   }),
@@ -108,7 +111,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     givesItems: ["i.kabala-relic"],
     detection: { kind: "passive-points", zones: ["a2.keth"], amount: 2 },
     encounterSpeakers: ["Kabala, Constrictor Queen"],
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a2.azarian",
@@ -121,8 +124,11 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     why: "Main-quest step needed for the Titan route.",
     encounterSpeakers: ["Azarian, the Forsaken Son", "The Water Goddess"],
     provenance: conflict(
-      ["wdguide", "client-log"],
-      [{ source: "wdguide", says: "Names the area “The Heart of Keth”; the real log shows Azarian in Buried Shrines." }],
+      ["wdguide", "poe2way", "client-log"],
+      [
+        { source: "wdguide", says: "Names the area “The Heart of Keth”; the real log shows Azarian in Buried Shrines." },
+        { source: "poe2way", says: "Azarian, the Forsaken Son in Buried Shrines (agrees with the log)." },
+      ],
     ),
   }),
   objective({
@@ -138,7 +144,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     mistakes: ["Placing only one relic is not enough."],
     rewards: ["r.a2.ancient-vows"],
     needsItems: ["i.sun-relic", "i.kabala-relic"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
   objective({
     id: "a2.zalmarath",
@@ -149,7 +155,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     requires: ["a2.azarian"],
     steps: ["From Valley of the Titans enter The Titan Grotto.", "Defeat Zalmarath, the Colossus."],
     why: "Main-quest boss of the Titan route.",
-    provenance: unverified("pathofexile-gg", "Zone seen in the real log; requirement on Azarian is the guide's order."),
+    provenance: confirmed(["pathofexile-gg", "poe2way", "client-log"], "Zone seen in the real log; both guides do Buried Shrines before The Titan Grotto."),
   }),
   objective({
     id: "a2.dekhara",
@@ -168,7 +174,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     needsItems: ["i.final-letter"],
     detection: { kind: "passive-points", zones: ["a2.town"], amount: 2 },
     encounterSpeakers: ["Shambrin"],
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a2.spires",
@@ -193,7 +199,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
     steps: ["In The Spires of Deshar, find the Sisters of Garukhan shrine.", "Interact with it."],
     why: "Permanent +10% Lightning Resistance.",
     rewards: ["r.a2.garukhan"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
   objective({
     id: "a2.sekhemas",
@@ -228,7 +234,7 @@ export const ACT2_OBJECTIVES: CampaignObjective[] = [
 ];
 
 export const ACT2_REWARDS: CampaignReward[] = [
-  passiveReward("r.a2.kabala", "a2.kabala", "book", "Use the reward dropped by Kabala, Constrictor Queen.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.a2.kabala", "a2.kabala", "book", "Use the reward dropped by Kabala, Constrictor Queen.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
   reward({
     id: "r.a2.ancient-vows",
     objective: "a2.ancient-vows",
@@ -240,9 +246,9 @@ export const ACT2_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "altar",
     claimCondition: "Both clan relics placed on the Relic Altar, then one bonus chosen.",
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "poe2way"]),
   }),
-  passiveReward("r.a2.dekhara", "a2.dekhara", "npc", "Give the letter from the Fallen Dekhara to Shambrin at the Ardura Caravan.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.a2.dekhara", "a2.dekhara", "npc", "Give the letter from the Fallen Dekhara to Shambrin at the Ardura Caravan.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
   reward({
     id: "r.a2.garukhan",
     objective: "a2.garukhan",
@@ -252,7 +258,7 @@ export const ACT2_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "altar",
     claimCondition: "Interact with the Sisters of Garukhan shrine.",
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "wdguide"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "wdguide", "poe2way"]),
   }),
   reward({
     id: "r.a2.sekhemas",
@@ -263,7 +269,7 @@ export const ACT2_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "choice",
     claimCondition: "Clear the Trial of the Sekhemas and choose an Ascendancy.",
-    provenance: confirmed(["pathofexile-gg", "wdguide"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "poe2way"]),
   }),
 ];
 

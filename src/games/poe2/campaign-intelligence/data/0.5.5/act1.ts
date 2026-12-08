@@ -28,7 +28,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     why: "Permanent +10% Cold Resistance for this character.",
     rewards: ["r.a1.beira"],
     encounterSpeakers: ["Beira of the Rotten Pack"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a1.grelwood-una",
@@ -53,7 +53,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     why: "The Runed Spikes are needed to open the seals in The Grelwood.",
     after: "Take the Runed Spikes back to The Grelwood.",
     encounterSpeakers: ["The Rust King"],
-    provenance: unverified("pathofexile-gg", "Step order from one guide; zone and boss seen in the real log."),
+    provenance: confirmed(["pathofexile-gg", "poe2way", "client-log"], "Both guides give the Runed Spikes for The Rust King; zone and boss seen in the real log."),
   }),
   objective({
     id: "a1.runic-seals",
@@ -97,7 +97,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     after: "Head to Freythorn for the King in the Mists, or on to Ogham Farmlands.",
     rewards: ["r.a1.crowbell"],
     detection: { kind: "passive-points", zones: ["a1.hunting-grounds"], amount: 2 },
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a1.king-in-the-mists",
@@ -113,7 +113,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     mistakes: ["Defeating the King is not enough: the reward must be picked up and used."],
     rewards: ["r.a1.king"],
     encounterSpeakers: ["The King in the Mists"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a1.una-lute",
@@ -131,7 +131,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     givesItems: ["i.unas-lute"],
     needsItems: ["i.unas-lute"],
     detection: { kind: "passive-points", zones: ["a1.town"], amount: 2 },
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"], "The real log shows the points received in Clearfell Encampment."),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"], "The real log shows the points received in Clearfell Encampment."),
   }),
   objective({
     id: "a1.village-executioner",
@@ -157,7 +157,7 @@ export const ACT1_OBJECTIVES: CampaignObjective[] = [
     why: "+20 maximum Life, permanently.",
     mistakes: ["Do it before Count Geonor — it is on the way down, easy to run past."],
     rewards: ["r.a1.candlemass"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
   objective({
     id: "a1.geonor",
@@ -184,9 +184,9 @@ export const ACT1_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "boss-kill",
     claimCondition: "Granted when Beira of the Rotten Pack is defeated.",
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
-  passiveReward("r.a1.crowbell", "a1.crowbell", "book", "Use the Book of Specialisation dropped by The Crowbell.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.a1.crowbell", "a1.crowbell", "book", "Use the Book of Specialisation dropped by The Crowbell.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
   reward({
     id: "r.a1.king",
     objective: "a1.king-in-the-mists",
@@ -196,9 +196,9 @@ export const ACT1_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "consume",
     claimCondition: "Pick up and use the reward dropped by The King in the Mists.",
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
-  passiveReward("r.a1.una", "a1.una-lute", "npc", "Give Una's Lute to Una in Clearfell Encampment.", confirmed(["pathofexile-gg", "client-log"])),
+  passiveReward("r.a1.una", "a1.una-lute", "npc", "Give Una's Lute to Una in Clearfell Encampment.", confirmed(["pathofexile-gg", "client-log", "poe2way"])),
   reward({
     id: "r.a1.candlemass",
     objective: "a1.candlemass",
@@ -208,7 +208,7 @@ export const ACT1_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "boss-kill",
     claimCondition: "Granted when Candlemass, the Living Rite is defeated.",
-    provenance: confirmed(["metabot-bonuses", "wdguide", "pathofexile-gg"]),
+    provenance: confirmed(["metabot-bonuses", "wdguide", "pathofexile-gg", "poe2way"]),
   }),
 ];
 

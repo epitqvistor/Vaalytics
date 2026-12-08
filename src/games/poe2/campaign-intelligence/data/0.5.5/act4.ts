@@ -31,12 +31,13 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
     categories: ["progression"],
     steps: [
       "Talk to the people in Kingsmarch; talk to Farrow to start the Runeseeker quest.",
+      "Rescue Matiki by defeating the island boss the quest names (reported by one guide; the island may change each league).",
       "From patch 0.5.5c, hand the charter to Makoru before sailing (reported by one guide).",
       "Choose an island on Makoru's ship.",
     ],
     why: "Kingsmarch is the Act 4 hub; every island is reached from here.",
     encounterSpeakers: ["Makoru", "Farrow"],
-    provenance: unverified("wdguide", "The charter step is reported by one guide only."),
+    provenance: unverified("wdguide", "The charter step (WDGuide) and the Matiki rescue (POE2WAY) are each reported by one guide only."),
   }),
   tornMap("a4.map-whakapanu", "a4.whakapanu", "Whakapanu Island", "the Petrified Pirate"),
   tornMap("a4.map-shrike", "a4.shrike-island", "Shrike Island", "the Corpse Nest"),
@@ -92,7 +93,7 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
     steps: ["In the Abandoned Prison, get the Chapel Key.", "Open the Chapel and defeat Forael.", "Choose the Goddess of Justice's flask blessing."],
     why: "Permanent faster Life or Mana recovery from flasks (can be changed later).",
     rewards: ["r.a4.prison"],
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot", "poe2way"]),
   }),
   objective({
     id: "a4.krutog",
@@ -118,7 +119,7 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
     why: "5% increased maximum Mana, permanently.",
     rewards: ["r.a4.hinekora"],
     encounterSpeakers: ["Matiki", "Hinekora"],
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot", "client-log", "poe2way"]),
   }),
   objective({
     id: "a4.tattoos",
@@ -138,6 +139,7 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
       [
         { source: "metabot-bonuses", says: "Three separate choices: +5 Dexterity or +5% Lightning Resistance; +5 Intelligence or +5% Cold Resistance; +5 Strength or +5% Fire Resistance." },
         { source: "pathofexile-gg", says: "One choice: +5% Fire, Cold and Lightning Resistance, or +5 Strength, Dexterity and Intelligence." },
+        { source: "poe2way", says: "Three trials, then “Choose +5 Various Stats or +5% Resistance”." },
       ],
     ),
   }),
@@ -151,14 +153,14 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
     categories: ["passive", "optional-boss"],
     requires: ["a4.arrival"],
     recommendedAfter: ["a4.tattoos"],
-    steps: ["In the Halls of the Dead, defeat Yama the White.", "Continue to the Trial of the Ancestors.", "Talk to Navali and Hinekora."],
+    steps: ["In the Halls of the Dead, defeat Yama the White.", "Continue to the Trial of the Ancestors.", "Give the Silver Coin to Navali and talk to Hinekora."],
     why: "+2 Passive Skill Points (and +2 Weapon Set points).",
     rewards: ["r.a4.yama"],
     detection: { kind: "passive-points", zones: ["a4.trial-of-ancestors"], amount: 2 },
     encounterSpeakers: ["Yama The White", "Navali"],
     provenance: confirmed(
-      ["metabot-bonuses", "pathofexile-gg", "client-log"],
-      "One reward, not two: the real log shows a single +2 grant, in the Trial of the Ancestors.",
+      ["metabot-bonuses", "pathofexile-gg", "poe2way", "client-log"],
+      "One reward, not two: the real log shows a single +2 grant, in the Trial of the Ancestors. POE2WAY ties it to giving the Silver Coin to Navali.",
     ),
   }),
   objective({
@@ -182,8 +184,11 @@ export const ACT4_OBJECTIVES: CampaignObjective[] = [
     detection: { kind: "passive-points", zones: ["a4.town"], amount: 2 },
     encounterSpeakers: ["Captain Hartlin", "Freya Hartlin", "Tujen"],
     provenance: conflict(
-      ["pathofexile-gg", "metabot-bonuses", "client-log"],
-      [{ source: "metabot-bonuses", says: "Claim on the boss kill; the real log shows the points received in Kingsmarch, matching pathofexile.gg's turn-in to Tujen." }],
+      ["pathofexile-gg", "metabot-bonuses", "poe2way", "client-log"],
+      [
+        { source: "metabot-bonuses", says: "Claim on the boss kill; the real log shows the points received in Kingsmarch, matching pathofexile.gg's turn-in to Tujen." },
+        { source: "poe2way", says: "Speak to Tujen after Journey's End (agrees with the log)." },
+      ],
     ),
   }),
   objective({
@@ -248,17 +253,22 @@ export const ACT4_REWARDS: CampaignReward[] = [
     objective: "a4.great-white",
     category: "choice",
     label: "Defence lesson (choose one)",
-    choices: ["30% increased Global Armour, Evasion and Energy Shield", "Alternative Deflection / Energy Shield option (wording differs between sources)"],
+    choices: [
+      "30% increased Global Armour, Evasion and Energy Shield",
+      "Rakiata's Lesson: 15% of Armour also applies to Elemental Damage, Deflection Rating equal to 12% of Evasion Rating, 12% faster start of Energy Shield recharge",
+    ],
     swappable: false,
     permanent: true,
     claim: "npc",
     claimCondition: "Give the Shark Fin to Kaimana and choose a lesson.",
     provenance: conflict(
-      ["pathofexile-gg", "metabot-bonuses"],
+      ["pathofexile-gg", "metabot-bonuses", "poe2way"],
       [
         { source: "pathofexile-gg", says: "Second option: a lesser bonus to each of Armour, Evasion and Energy Shield." },
         { source: "metabot-bonuses", says: "Second option: a Deflection / Energy Shield option." },
+        { source: "poe2way", says: "Kaom's Lesson (30% increased Global Armour, Evasion and Energy Shield) or Rakiata's Lesson (15% of Armour also applies to Elemental Damage, Deflection Rating equal to 12% of Evasion Rating, 12% faster start of Energy Shield recharge); cannot be changed." },
       ],
+      "Second option worded as POE2WAY gives it (the only source with the full text).",
     ),
   }),
   reward({
@@ -271,7 +281,7 @@ export const ACT4_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "choice",
     claimCondition: "Defeat Forael in the Chapel and choose the Goddess of Justice's blessing.",
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "poe2way"]),
   }),
   reward({
     id: "r.a4.hinekora",
@@ -282,7 +292,7 @@ export const ACT4_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "altar",
     claimCondition: "Pay respects at the Silent Hall after the three tests.",
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "metabot", "poe2way"]),
   }),
   reward({
     id: "r.a4.tattoos",
@@ -295,10 +305,11 @@ export const ACT4_REWARDS: CampaignReward[] = [
     claim: "choice",
     claimCondition: "Choose after completing the tests in the Halls of the Dead.",
     provenance: conflict(
-      ["metabot-bonuses", "pathofexile-gg"],
+      ["metabot-bonuses", "pathofexile-gg", "poe2way"],
       [
         { source: "metabot-bonuses", says: "Three choices, one per test, each attribute-or-resistance." },
         { source: "pathofexile-gg", says: "One choice between +5% all elemental resistances and +5 all attributes." },
+        { source: "poe2way", says: "“Choose +5 Various Stats or +5% Resistance” after the three trials (does not say how many choices)." },
       ],
     ),
   }),

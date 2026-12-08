@@ -27,7 +27,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     why: "+2 Passive Skill Points (and +2 Weapon Set points).",
     rewards: ["r.a3.silverfist"],
     detection: { kind: "passive-points", zones: ["a3.jungle-ruins"], amount: 2 },
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a3.servi-draught",
@@ -45,7 +45,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     givesItems: ["i.orok-venom"],
     needsItems: ["i.orok-venom"],
     encounterSpeakers: ["Servi"],
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
   objective({
     id: "a3.barrens",
@@ -98,7 +98,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     why: "Permanent +10% Fire Resistance.",
     rewards: ["r.a3.blackjaw"],
     encounterSpeakers: ["BlackJaw"],
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a3.zicoatl",
@@ -133,7 +133,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     title: "Defeat Ignagduk, the Bog Witch",
     categories: ["spirit", "optional-boss"],
     requires: ["a3.barrens"],
-    steps: ["Enter The Azak Bog (it branches off the Waterways side).", "Defeat Ignagduk, the Bog Witch.", "Claim the reward (see the note on how)."],
+    steps: ["Enter The Azak Bog (it branches off the Waterways side).", "Defeat Ignagduk, the Bog Witch.", "Claim the reward (see the note on how).", "Take Ignagduk's Ghastly Spear to Servi in town (one guide lists a charm choice for it, separate from the Spirit)."],
     why: "+30 Spirit.",
     rewards: ["r.a3.ignagduk"],
     encounterSpeakers: ["Ignagduk, the Bog Witch"],
@@ -143,6 +143,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
         { source: "pathofexile-gg", says: "Bring her spear to Servi in town." },
         { source: "wdguide", says: "Consume the reward." },
         { source: "metabot-bonuses", says: "Granted on the boss kill." },
+        { source: "poe2way", says: "Spirit +30 for the boss; the Ghastly Spear given to Servi is a separate “Charm Selection” reward." },
       ],
       "Sources disagree on how the Spirit is claimed.",
     ),
@@ -161,7 +162,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     givesItems: ["i.hammer-of-kamasa"],
     needsItems: ["i.hammer-of-kamasa"],
     rewards: ["r.a3.kamasa"],
-    provenance: unverified("pathofexile-gg"),
+    provenance: confirmed(["pathofexile-gg", "poe2way"], "POE2WAY: the Molten Vault boss is once per league and Oswald then unlocks the Reforging Bench."),
   }),
   objective({
     id: "a3.queen-of-filth",
@@ -226,7 +227,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
     rewards: ["r.a3.aggorat"],
     needsItems: ["i.sacrificial-heart"],
     detection: { kind: "passive-points", zones: ["a3.aggorat"], amount: 2 },
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"]),
   }),
   objective({
     id: "a3.doryani",
@@ -244,7 +245,7 @@ export const ACT3_OBJECTIVES: CampaignObjective[] = [
 ];
 
 export const ACT3_REWARDS: CampaignReward[] = [
-  passiveReward("r.a3.silverfist", "a3.silverfist", "book", "Loot the Jungle Grave after defeating Mighty Silverfist and use the reward.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.a3.silverfist", "a3.silverfist", "book", "Loot the Jungle Grave after defeating Mighty Silverfist and use the reward.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
   reward({
     id: "r.a3.servi",
     objective: "a3.servi-draught",
@@ -255,7 +256,7 @@ export const ACT3_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "npc",
     claimCondition: "Give the venom to Servi, choose one draught and drink it.",
-    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"]),
   }),
   reward({
     id: "r.a3.chaos",
@@ -266,7 +267,7 @@ export const ACT3_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "choice",
     claimCondition: "Complete the Trial of Chaos with the Inscribed Ultimatum.",
-    provenance: confirmed(["pathofexile-gg", "wdguide"]),
+    provenance: confirmed(["pathofexile-gg", "wdguide", "poe2way"]),
   }),
   reward({
     id: "r.a3.blackjaw",
@@ -277,7 +278,7 @@ export const ACT3_REWARDS: CampaignReward[] = [
     permanent: true,
     claim: "boss-kill",
     claimCondition: "Granted when Blackjaw, the Remnant is defeated.",
-    provenance: confirmed(["pathofexile-gg", "metabot-bonuses"]),
+    provenance: confirmed(["pathofexile-gg", "metabot-bonuses", "poe2way"]),
   }),
   reward({
     id: "r.a3.ignagduk",
@@ -289,10 +290,11 @@ export const ACT3_REWARDS: CampaignReward[] = [
     claim: "consume",
     claimCondition: "Sources disagree: boss kill, consuming the reward, or bringing her spear to Servi.",
     provenance: conflict(
-      ["pathofexile-gg", "wdguide", "metabot-bonuses"],
+      ["pathofexile-gg", "wdguide", "metabot-bonuses", "poe2way"],
       [
         { source: "pathofexile-gg", says: "Bring her spear to Servi." },
         { source: "metabot-bonuses", says: "Boss kill." },
+        { source: "poe2way", says: "Boss reward; the spear to Servi gives a charm choice instead." },
       ],
       "The +30 Spirit amount itself is agreed by all three.",
     ),
@@ -301,13 +303,13 @@ export const ACT3_REWARDS: CampaignReward[] = [
     id: "r.a3.kamasa",
     objective: "a3.molten-vault",
     category: "unlock",
-    label: "Hammer of Kamasa returned to Oswald",
+    label: "Reforging Bench unlocked (Hammer of Kamasa to Oswald)",
     permanent: false,
     claim: "npc",
     claimCondition: "Give the Hammer of Kamasa to Oswald.",
-    provenance: unverified("pathofexile-gg", "What the unlock gives is not stated by the sources."),
+    provenance: unverified("poe2way", "Only POE2WAY names the unlock (Reforging Bench, once per league)."),
   }),
-  passiveReward("r.a3.aggorat", "a3.aggorat-altar", "altar", "Place the Sacrificial Heart on the altar in Aggorat and use the dagger on it.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log"])),
+  passiveReward("r.a3.aggorat", "a3.aggorat-altar", "altar", "Place the Sacrificial Heart on the altar in Aggorat and use the dagger on it.", confirmed(["pathofexile-gg", "metabot-bonuses", "client-log", "poe2way"])),
 ];
 
 export const ACT3_ITEMS: QuestItem[] = [

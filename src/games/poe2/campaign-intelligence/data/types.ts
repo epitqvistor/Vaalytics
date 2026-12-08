@@ -14,7 +14,7 @@ export type Verification =
   /** One source only; shown with an "unverified" mark. */
   | "unverified";
 
-export type SourceId = "pathofexile-gg" | "wdguide" | "metabot" | "metabot-bonuses" | "client-log";
+export type SourceId = "pathofexile-gg" | "wdguide" | "metabot" | "metabot-bonuses" | "poe2way" | "client-log";
 
 export interface CampaignSource {
   id: SourceId;
