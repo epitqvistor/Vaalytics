@@ -41,6 +41,11 @@ pub enum NormalizeError {
     Format(#[from] serde_json::Error),
     #[error("source did not report a rate for '{0}'")]
     MissingRate(String),
+    /// A well-formed but empty overview: poe.ninja publishes no prices for this
+    /// league/category (a league that just started, or one it no longer indexes,
+    /// e.g. PoE 2 Standard after the 1.0 launch). Not a format change.
+    #[error("no prices published for this league")]
+    NoData,
 }
 
 // ---------- league index ----------
@@ -157,6 +162,9 @@ struct ExItem {
 
 pub fn normalize_exchange(body: &[u8], base_unit: &str) -> Result<Normalized, NormalizeError> {
     let resp: ExchangeResponse = serde_json::from_slice(body)?;
+    if resp.lines.is_empty() {
+        return Err(NormalizeError::NoData);
+    }
     let rate = |unit: &str| -> Option<f64> {
         if unit == resp.core.primary {
             Some(1.0)
@@ -247,6 +255,9 @@ struct StashPeek {
 }
 
 fn normalize_stash_v2(resp: StashV2Response, base_unit: &str) -> Result<Normalized, NormalizeError> {
+    if resp.lines.is_empty() {
+        return Err(NormalizeError::NoData);
+    }
     let rate = |unit: &str| -> Option<f64> {
         if unit == resp.core.primary {
             Some(1.0)
@@ -286,6 +297,9 @@ pub fn normalize_stash(body: &[u8], base_unit: &str) -> Result<Normalized, Norma
         return normalize_stash_v2(serde_json::from_slice(body)?, base_unit);
     }
     let resp: StashResponse = serde_json::from_slice(body)?;
+    if resp.lines.is_empty() {
+        return Err(NormalizeError::NoData);
+    }
     let mut out = Normalized::default();
     for line in resp.lines {
         let base = match base_unit {
@@ -364,10 +378,21 @@ mod tests {
 
     #[test]
     fn exchange_errors_without_base_rate() {
-        let body = r#"{"core":{"primary":"divine","rates":{}},"lines":[],"items":[]}"#;
+        let body = r#"{"core":{"primary":"divine","rates":{}},"lines":[{"id":"x","primaryValue":1}],"items":[]}"#;
         assert!(matches!(normalize_exchange(body.as_bytes(), "exalted"), Err(NormalizeError::MissingRate(_))));
         // base == primary needs no rate
         assert!(normalize_exchange(body.as_bytes(), "divine").is_ok());
+    }
+
+    /// poe.ninja's answer for a league it publishes no prices for (verified
+    /// 2026-12-11: PoE 2 Standard and the new 1.0 league right after launch).
+    #[test]
+    fn empty_overviews_are_no_data_not_a_format_error() {
+        let ex = r#"{"core":{"items":[],"rates":{},"primary":"chaos","secondary":"divine"},"lines":[],"items":[]}"#;
+        assert!(matches!(normalize_exchange(ex.as_bytes(), "exalted"), Err(NormalizeError::NoData)));
+        assert!(matches!(normalize_stash(br#"{"lines":[]}"#, "exalted"), Err(NormalizeError::NoData)));
+        let v2 = r#"{"core":{"primary":"divine","rates":{}},"lines":[]}"#;
+        assert!(matches!(normalize_stash(v2.as_bytes(), "exalted"), Err(NormalizeError::NoData)));
     }
 
     #[test]
@@ -410,7 +435,8 @@ mod tests {
         assert!((p.value - 0.00181 * 552.2).abs() < 1e-9);
         assert_eq!((p.divine_value, p.listings), (Some(0.00181), Some(10000)));
         assert_eq!(n.items[1].variant, None);
-        assert!(matches!(normalize_stash(br#"{"core":{"primary":"divine","rates":{}},"lines":[]}"#, "exalted"), Err(NormalizeError::MissingRate(_))));
+        let no_rate = br#"{"core":{"primary":"divine","rates":{}},"lines":[{"name":"X","detailsId":"x","primaryValue":1}]}"#;
+        assert!(matches!(normalize_stash(no_rate, "exalted"), Err(NormalizeError::MissingRate(_))));
     }
 
     #[test]
