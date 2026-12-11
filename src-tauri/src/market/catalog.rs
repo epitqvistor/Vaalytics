@@ -1,6 +1,6 @@
 //! Market category catalog per game, verified against poe.ninja on 2026-11-16
-//! (see docs/research/price-check-and-data-sources.md). Only categories that
-//! returned data at that time are listed.
+//! (see docs/research/price-check-and-data-sources.md); the PoE 2 list was
+//! re-checked against poe.ninja's 1.0 economy menu on 2026-12-11.
 
 use crate::game::GameId;
 use serde::Serialize;
@@ -65,10 +65,13 @@ const POE2: &[CategoryDef] = &[
     ex("soul-cores", "Soul Cores", "SoulCores"),
     ex("idols", "Idols", "Idols"),
     ex("expedition", "Expedition", "Expedition"),
-    ex("ritual", "Ritual", "Ritual"),
-    ex("breach", "Breach", "Breach"),
-    ex("delirium", "Delirium", "Delirium"),
-    ex("abyss", "Abyss", "Abyss"),
+    // PoE 2 1.0: poe.ninja renamed these menus but kept the API types
+    // (Omens → Ritual, Catalysts → Breach, Liquid Emotions → Delirium,
+    // Abyssal Bones → Abyss). Ids stay stable for stored favourites/history.
+    ex("ritual", "Omens", "Ritual"),
+    ex("breach", "Catalysts", "Breach"),
+    ex("delirium", "Liquid Emotions", "Delirium"),
+    ex("abyss", "Abyssal Bones", "Abyss"),
     ex("uncut-gems", "Uncut Gems", "UncutGems"),
     ex("lineage-gems", "Lineage Support Gems", "LineageSupportGems"),
     ex("verisium", "Verisium", "Verisium"),
@@ -81,6 +84,9 @@ const POE2: &[CategoryDef] = &[
     item("unique-flasks", "Unique Flasks", "UniqueFlasks"),
     item("unique-charms", "Unique Charms", "UniqueCharms"),
     item("unique-tablets", "Unique Tablets", "UniqueTablets"),
+    // New with 1.0 (types read from poe.ninja's own requests, 2026-12-11).
+    item("unique-relics", "Unique Relics", "UniqueSanctumRelics"),
+    item("precursor-tablets", "Precursor Tablets", "PrecursorTablets"),
 ];
 
 pub fn categories(game: GameId) -> &'static [CategoryDef] {
@@ -154,8 +160,9 @@ mod tests {
     #[test]
     fn poe2_unique_categories_use_the_stash_endpoint_with_plural_types() {
         let items: Vec<_> = categories(GameId::Poe2).iter().filter(|c| c.endpoint == Endpoint::Item).collect();
-        assert_eq!(items.len(), 7);
-        assert!(items.iter().all(|c| c.id.starts_with("unique-") && c.api_type.ends_with('s')));
+        assert_eq!(items.len(), 9);
+        assert!(items.iter().all(|c| (c.id.starts_with("unique-") || c.id == "precursor-tablets") && c.api_type.ends_with('s')));
+        assert_eq!(find(GameId::Poe2, "unique-relics").unwrap().api_type, "UniqueSanctumRelics");
         let jewels = find(GameId::Poe2, "unique-jewels").unwrap();
         assert!(overview_url(GameId::Poe2, "Forbidden Rites", jewels).ends_with("/poe2/api/economy/stash/current/item/overview?league=Forbidden%20Rites&type=UniqueJewels"));
     }

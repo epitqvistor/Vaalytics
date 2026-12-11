@@ -87,3 +87,17 @@ PoE 2 response has the exchange-style `core` (`primary: "divine"`, `rates`) and 
 `primaryValue`; `normalize_stash` detects `core` and converts to the base unit (exalted). Corrupted
 lines get the variant `Corrupted`. `NORMALIZER_VERSION` = 5.
 Exchange type `Verisium` (alloys, ores, crests, Verisium itself) was added in 0.14.2 (verified 2026-11-17, all leagues).
+
+## PoE 2 1.0 (0.25.5)
+
+Re-checked against poe.ninja's 1.0 economy menu on 2026-12-11. poe.ninja renamed four exchange
+menus but kept their API types: Omens (`Ritual`), Catalysts (`Breach`), Liquid Emotions
+(`Delirium`), Abyssal Bones (`Abyss`); Vaalytics keeps the old category ids so favourites and
+history stay attached. New stash types: `UniqueSanctumRelics` (`unique-relics`, item class
+`Relics` in Loot Journal valuation) and `PrecursorTablets` (`precursor-tablets`).
+
+An overview with no lines (exchange `{"core":{"rates":{},…},"lines":[],"items":[]}`, stash
+`{"lines":[]}`) is `NormalizeError::NoData`, not a format error: poe.ninja returns it for leagues it
+lists but does not price (`indexed: false`, e.g. PoE 2 Standard since 1.0) and for a league that has
+just started. The engine records "poe.ninja has no prices for <league> yet." and keeps the stored
+rows. The league picker suffixes non-indexed leagues with "· no prices".

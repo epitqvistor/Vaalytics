@@ -238,6 +238,13 @@ impl MarketEngine {
                 };
                 let parsed = match parsed {
                     Ok(p) => p,
+                    Err(normalize::NormalizeError::NoData) => {
+                        // Keep the last saved rows; say plainly that the source has nothing.
+                        let msg = format!("poe.ninja has no prices for {league} yet.");
+                        let _ = store::record_error(&self.db, game, league, cat.id, now, ERROR_BACKOFF_SECS, &msg);
+                        log::info!("market {game}/{league}/{}: no data published", cat.id);
+                        return Err(msg);
+                    }
                     Err(e) => {
                         let msg = format!("Unexpected data from poe.ninja ({e})");
                         let _ = store::record_error(&self.db, game, league, cat.id, now, ERROR_BACKOFF_SECS, &msg);
@@ -357,8 +364,13 @@ mod live_tests {
                 let n = match cat.endpoint {
                     Endpoint::Exchange => normalize::normalize_exchange(&body, catalog::base_unit(game)),
                     Endpoint::Item => normalize::normalize_stash(&body, catalog::base_unit(game)),
+                };
+                // A freshly started league has no prices yet; that is not a format change.
+                if let Err(normalize::NormalizeError::NoData) = n {
+                    println!("  {:<20} no data published yet", cat.id);
+                    continue;
                 }
-                .unwrap_or_else(|e| panic!("{game}/{}: {e}", cat.id));
+                let n = n.unwrap_or_else(|e| panic!("{game}/{}: {e}", cat.id));
                 let top = n.items.iter().max_by(|a, b| a.value.total_cmp(&b.value));
                 println!(
                     "  {:<20} {:>4} items, {:>3} skipped, max-age {max_age}, top: {}",

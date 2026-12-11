@@ -39,7 +39,11 @@ export function LeagueSelect({ className, compact }: { className?: string; compa
       hideLabel
       value={league}
       onChange={setLeague}
-      options={(leagues.length ? leagues : [{ name: league, displayName: league }]).map((l) => ({ value: l.name, label: l.displayName }))}
+      options={(leagues.length ? leagues : [{ name: league, displayName: league, indexed: true }]).map((l) => ({
+        value: l.name,
+        // poe.ninja lists some leagues without pricing them (PoE 2 Standard since 1.0).
+        label: l.indexed ? l.displayName : `${l.displayName} · no prices`,
+      }))}
       size={compact ? "sm" : "md"}
       className={cn(width, className)}
     />

@@ -15,6 +15,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: "0.25.5",
+    date: "2026-12-11",
+    title: "Path of Exile 2 1.0: market categories and empty leagues",
+    changes: [
+      "PoE 2 market categories follow poe.ninja's 1.0 menu: Omens, Catalysts, Liquid Emotions and Abyssal Bones (renamed), plus the new Unique Relics and Precursor Tablets. Unique Relics are priced in the Loot Journal.",
+      "When poe.ninja publishes no prices for a league (PoE 2 Standard since 1.0, or a league that has just started) the tracker says so instead of reporting unexpected data, and keeps the last saved prices.",
+      "The league picker marks leagues poe.ninja lists without pricing them.",
+    ],
+  },
+  {
     version: "0.25.4",
     date: "2026-12-08",
     title: "Campaign Intelligence: ready for the Path of Exile 2 1.0 client",

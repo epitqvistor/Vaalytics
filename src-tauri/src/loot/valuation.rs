@@ -56,6 +56,7 @@ fn unique_category(item_class: &str) -> &'static [&'static str] {
         "Rings" | "Amulets" | "Belts" => &["unique-accessories"],
         "Charms" => &["unique-charms"],
         "Life Flasks" | "Mana Flasks" => &["unique-flasks"],
+        "Relics" => &["unique-relics"],
         c if c.contains("Tablet") => &["unique-tablets"],
         c if WEAPONS.contains(&c) => &["unique-weapons"],
         _ => &["unique-armours"],
@@ -313,6 +314,12 @@ mod tests {
         )
         .unwrap();
         market::record_success(db, GameId::Poe2, "Rise", "unique-jewels", 200, 1800, None).unwrap();
+    }
+
+    #[test]
+    fn unique_relics_use_the_1_0_relic_category() {
+        assert_eq!(unique_category("Relics"), &["unique-relics"]);
+        assert!(catalog::find(GameId::Poe2, "unique-relics").is_some());
     }
 
     #[test]
